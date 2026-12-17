@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Hasanov | Unity Game Developer | aliverse.xyz</title>
+<meta name="description" content="Portfolio of Ali Hasanov, a game developer with 10+ years of experience building gameplay systems primarily in Unity.">
+<meta property="og:title" content="Ali Hasanov | Unity Game Developer">
+<meta property="og:description" content="Small worlds that feel alive. Games, prototypes and tools.">
+<meta property="og:url" content="https://aliverse.xyz">
+<meta name="theme-color" content="#121428">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121428; --surface:#1b1e3a; --line:#2c3058;
+  --text:#ece9ff; --muted:#a9a7cc;
+  --peach:#ff9f7a; --mint:#7ce0c3; --iris:#8f86ff;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.03em}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(var(--bg),transparent)}
+nav{display:flex;justify-content:space-between;align-items:center;height:4.5rem}
+.mark{font:800 1.35rem var(--display);letter-spacing:-.04em;text-decoration:none}
+nav ul{display:flex;gap:1.75rem;list-style:none;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--text)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:8rem 0 10rem;overflow:hidden}
+#world{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.hero h1{font-size:clamp(3rem,9.5vw,7.5rem);font-weight:800;max-width:11ch}
+.hero p{max-width:34rem;margin:1.75rem 0 2.25rem;color:var(--muted);font-size:1.2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn.main{background:var(--peach);color:#2a1410}
+.btn.main:hover{transform:translateY(-2px);background:#ffb08f}
+.btn.ghost{border:1.5px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--mint)}
+
+section{padding:6.5rem 0}
+h2{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:700;margin-bottom:3rem}
+
+/* work */
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5rem}
+.game{display:flex;flex-direction:column;text-decoration:none}
+.game:nth-child(1){grid-column:span 4}
+.game:nth-child(2){grid-column:span 2}
+.game:nth-child(3){grid-column:span 3}
+.game:nth-child(4){grid-column:span 3}
+.art{position:relative;border-radius:1.25rem;overflow:hidden;aspect-ratio:16/10;background:var(--surface);transition:transform .3s}
+.game:nth-child(2) .art{aspect-ratio:4/5}
+.game:hover .art{transform:scale(.985)}
+.art i{position:absolute;display:block}
+.a1{background:linear-gradient(180deg,#2b2a63,#ff9f7a 85%)}
+.a1 .sun{width:30%;aspect-ratio:1;border-radius:50%;background:#ffe3b8;left:50%;bottom:-6%;transform:translateX(-50%)}
+.a1 .hill{left:-10%;right:-10%;bottom:-30%;height:55%;border-radius:50%;background:#171a38}
+.a1 .hill.b{left:30%;right:-40%;height:45%;background:#212552}
+.a2{background:#0e1024}
+.a2 i{border:2px solid var(--iris);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.a2 i:nth-child(1){width:25%;aspect-ratio:1}
+.a2 i:nth-child(2){width:50%;aspect-ratio:1;opacity:.6}
+.a2 i:nth-child(3){width:75%;aspect-ratio:1;opacity:.35}
+.a2 i:nth-child(4){width:100%;aspect-ratio:1;opacity:.18}
+.a2 b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--mint);box-shadow:0 0 24px 6px var(--mint)}
+.a3{background:var(--surface)}
+.a3 i{left:0;right:0;height:14%;background:var(--mint);transform:skewY(-8deg)}
+.a3 i:nth-child(1){top:18%;opacity:.9}
+.a3 i:nth-child(2){top:38%;background:var(--peach)}
+.a3 i:nth-child(3){top:58%;background:var(--iris)}
+.a4{background:radial-gradient(circle at 70% 30%,#8f86ff 0,transparent 45%),radial-gradient(circle at 25% 75%,#7ce0c3 0,transparent 40%),#171a38}
+.game h3{font-size:1.6rem;margin:1.1rem 0 .35rem}
+.game p{color:var(--muted);max-width:36rem}
+.game small{display:block;margin-top:.6rem;color:var(--mint);font-weight:500;font-size:.95rem}
+
+/* about */
+.about{background:var(--surface)}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem}
+.about p{max-width:34rem;font-size:1.15rem}
+.about p+p{margin-top:1rem;color:var(--muted)}
+dl{display:grid;gap:1.5rem}
+dt{font:700 1.15rem var(--display);margin-bottom:.15rem}
+dd{color:var(--muted)}
+
+/* contact */
+.mail{display:inline-block;font:700 clamp(1.8rem,5.5vw,4rem)/1.1 var(--display);letter-spacing:-.03em;text-decoration:none;border-bottom:4px solid var(--peach);transition:color .2s}
+.mail:hover{color:var(--peach)}
+.links{display:flex;flex-wrap:wrap;gap:.75rem 2rem;list-style:none;padding:0;margin-top:2.5rem}
+.links a{color:var(--muted);text-decoration:none;font-weight:500}
+.links a:hover{color:var(--text);text-decoration:underline;text-underline-offset:.35em}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px solid var(--line)}
+
+@media(max-width:760px){
+  nav ul{gap:1.1rem}
+  .grid{grid-template-columns:1fr}
+  .game:nth-child(n){grid-column:auto}
+  .game:nth-child(2) .art{aspect-ratio:16/10}
+  .cols{grid-template-columns:1fr;gap:3rem}
+  section{padding:4.5rem 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="mark" href="#top">aliverse</a>
+    <ul>
+      <li><a href="#work">Games</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Small worlds that feel alive.</h1>
+      <p>I'm Ali Hasanov, a game developer with over 10 years of experience, working mostly in Unity. Welcome to my little corner of the universe, where ideas become playable worlds.</p>
+      <div class="btns">
+        <a class="btn main" href="#work">See my games</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Games</h2>
+      <div class="grid">
+        <!-- Replace titles, text and links with your real projects -->
+        <a class="game" href="#">
+          <div class="art a1"><i class="sun"></i><i class="hill b"></i><i class="hill"></i></div>
+          <h3>Driftwood</h3>
+          <p>A cozy exploration game about sailing a tiny raft between floating islands at dusk.</p>
+          <small>Unity, solo developer, 2025</small>
+        </a>
+        <a class="game" href="#">
+          <div class="art a2"><i></i><i></i><i></i><i></i><b></b></div>
+          <h3>Hollow Signal</h3>
+          <p>A puzzle game where you tune radio waves to guide a lost probe home.</p>
+          <small>Unity, design and code, 2024</small>
+        </a>
+        <a class="game" href="#">
+          <div class="art a3"><i></i><i></i><i></i></div>
+          <h3>Kiln</h3>
+          <p>A tech demo of stylized heat and glass shaders, built for a 72-hour jam.</p>
+          <small>Unreal Engine, shaders, 2024</small>
+        </a>
+        <a class="game" href="#">
+          <div class="art a4"></div>
+          <h3>Tide Tools</h3>
+          <p>An editor toolkit for painting wind and water currents straight into a level.</p>
+          <small>Unity, tools programmer, 2023</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap cols">
+      <div>
+        <h2>About</h2>
+        <p>I enjoy working across the full development process, from early prototypes and core gameplay to multiplayer systems, 3D modeling, animation, platform integration and performance optimization.</p>
+        <p>For over a decade, I've been bringing a wide range of games to life, with Unity as my primary engine. I'm always open to interesting collaborations and new opportunities.</p>
+      </div>
+      <dl>
+        <div><dt>Engines</dt><dd>Unity (primary), Unreal Engine, Godot and Construct 3</dd></div>
+        <div><dt>Languages</dt><dd>C#, C++, GDScript, Visual Scripting</dd></div>
+        <div><dt>Craft</dt><dd>Gameplay systems, multiplayer, shaders, 3D modeling, animation, rapid prototyping</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Let's make something</h2>
+      <a class="mail" href="mailto:hello@aliverse.xyz">hello@aliverse.xyz</a>
+      <ul class="links">
+        <li><a href="#">itch.io</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">X</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Ali Hasanov. aliverse.xyz</div></footer>
+
+<script>
+(function(){
+  var c=document.getElementById('world'),x=c.getContext('2d'),W,H,dpr,motes=[],
+      mouse={x:-999,y:-999},still=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      cols=['#ff9f7a','#7ce0c3','#8f86ff'],visible=true;
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(90,W*H/14000));
+    motes=[];
+    for(var i=0;i<n;i++)motes.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,
+      r:1.5+Math.random()*2.5,p:Math.random()*6.28,c:cols[i%3]});
+  }
+  function frame(t){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<motes.length;i++){
+      var m=motes[i];
+      if(!still){
+        m.vx+=Math.cos(t/1800+m.p)*.012;m.vy+=Math.sin(t/2100+m.p)*.012;
+        var dx=mouse.x-m.x,dy=mouse.y-m.y,d=Math.hypot(dx,dy);
+        if(d<220&&d>1){m.vx+=dx/d*.07;m.vy+=dy/d*.07}
+        m.vx*=.97;m.vy*=.97;m.x+=m.vx;m.y+=m.vy;
+        if(m.x<-10)m.x=W+10;if(m.x>W+10)m.x=-10;
+        if(m.y<-10)m.y=H+10;if(m.y>H+10)m.y=-10;
+      }
+      for(var j=i+1;j<motes.length;j++){
+        var o=motes[j],ex=m.x-o.x,ey=m.y-o.y,e=ex*ex+ey*ey;
+        if(e<9000){x.strokeStyle='rgba(143,134,255,'+(.22*(1-e/9000))+')';
+          x.beginPath();x.moveTo(m.x,m.y);x.lineTo(o.x,o.y);x.stroke()}
+      }
+      x.fillStyle=m.c;x.shadowColor=m.c;x.shadowBlur=14;
+      x.beginPath();x.arc(m.x,m.y,m.r*(1+.2*Math.sin(t/600+m.p)),0,6.28);x.fill();
+      x.shadowBlur=0;
+    }
+    if(!still&&visible)requestAnimationFrame(frame);
+  }
+  size();requestAnimationFrame(frame);
+  addEventListener('resize',function(){size();if(still)requestAnimationFrame(frame)});
+  addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  new IntersectionObserver(function(en){var v=en[0].isIntersecting;
+    if(v&&!visible&&!still){visible=true;requestAnimationFrame(frame)}visible=v;}).observe(c);
+})();
+</script>
+</body>
+</html>
