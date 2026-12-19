@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ali Hasanov | Unity Game Developer | alivion.xyz</title>
+<title>Alivion Games | Ali Hasanov – Unity Game Developer</title>
 <meta name="description" content="Portfolio of Ali Hasanov, a game developer with 10+ years of experience building gameplay systems primarily in Unity.">
 <meta property="og:title" content="Ali Hasanov | Unity Game Developer">
 <meta property="og:description" content="Small worlds that feel alive. Games, prototypes and tools.">
 <meta property="og:url" content="https://alivion.xyz">
 <meta name="theme-color" content="#121428">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+<link rel="icon" type="image/webp" href="assets/favicon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,7 +33,9 @@ h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.03em}
 /* nav */
 header{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(var(--bg),transparent)}
 nav{display:flex;justify-content:space-between;align-items:center;height:4.5rem}
-.mark{font:800 1.35rem var(--display);letter-spacing:-.04em;text-decoration:none}
+.mark{display:flex;align-items:center;text-decoration:none}
+.brand-logo{display:block;width:130px;height:auto;max-height:38px;object-fit:contain}
+@media(max-width:480px){.brand-logo{width:110px;max-height:32px}}
 nav ul{display:flex;gap:1.75rem;list-style:none;padding:0}
 nav ul a{text-decoration:none;color:var(--muted);font-weight:500;transition:color .2s}
 nav ul a:hover{color:var(--text)}
@@ -118,7 +120,7 @@ footer{padding:2rem 0 3rem;color:var(--muted);font-size:.95rem;border-top:1px so
 <body>
 <header>
   <nav class="wrap" aria-label="Main">
-    <a class="mark" href="#top">alivion</a>
+    <a class="mark" href="#top" aria-label="Alivion Games home"><img class="brand-logo" src="assets/alivion-games-logo.png" alt="Alivion Games"></a>
     <ul>
       <li><a href="#work">Games</a></li>
       <li><a href="#about">About</a></li>
